@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="liquid" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether — Liquid Glass Media Tracker</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+      /* Default Dark Liquid Glass */
+      --bg-base: #070a12;
+      --orb-1: rgba(99, 102, 241, 0.42);
+      --orb-2: rgba(236, 72, 153, 0.28);
+      --orb-3: rgba(34, 211, 238, 0.28);
+
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-strong: rgba(12, 16, 28, 0.86);
+      --glass-bg-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-specular: rgba(255, 255, 255, 0.26);
+
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(226, 232, 240, 0.78);
+      --text-muted: rgba(148, 163, 184, 0.7);
+      --input-bg: rgba(15, 23, 42, 0.58);
+      --chip-bg: rgba(255, 255, 255, 0.075);
+      --divider: rgba(255, 255, 255, 0.1);
+      --shadow-glass: 0 20px 50px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+      /* Accent tokens */
+      --accent: #818cf8;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(129, 140, 248, 0.38);
+      --accent-contrast: #070b14;
+    }
+
+    /* 7 Theme Presets (Dark) */
+    [data-theme="cozy"] {
+      --bg-base: #150d08;
+      --orb-1: rgba(249, 115, 22, 0.38);
+      --orb-2: rgba(234, 88, 12, 0.28);
+      --orb-3: rgba(251, 191, 36, 0.24);
+      --accent: #fb923c;
+      --accent-2: #fbbf24;
+      --accent-glow: rgba(251, 146, 60, 0.38);
+    }
+    [data-theme="crisp"] {
+      --bg-base: #061220;
+      --orb-1: rgba(14, 165, 233, 0.42);
+      --orb-2: rgba(56, 189, 248, 0.28);
+      --orb-3: rgba(99, 102, 241, 0.24);
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --accent-glow: rgba(56, 189, 248, 0.38);
+    }
+    [data-theme="sage"] {
+      --bg-base: #061410;
+      --orb-1: rgba(16, 185, 129, 0.36);
+      --orb-2: rgba(52, 211, 153, 0.24);
+      --orb-3: rgba(163, 230, 53, 0.18);
+      --accent: #34d399;
+      --accent-2: #a3e635;
+      --accent-glow: rgba(52, 211, 153, 0.35);
+    }
+    [data-theme="cyberpunk"] {
+      --bg-base: #0d0618;
+      --orb-1: rgba(236, 72, 153, 0.42);
+      --orb-2: rgba(168, 85, 247, 0.35);
+      --orb-3: rgba(34, 211, 238, 0.3);
+      --accent: #f472b6;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(244, 114, 182, 0.42);
+    }
+    [data-theme="rosegold"] {
+      --bg-base: #170e12;
+      --orb-1: rgba(244, 114, 182, 0.32);
+      --orb-2: rgba(251, 146, 60, 0.24);
+      --orb-3: rgba(253, 186, 116, 0.2);
+      --accent: #f9a8d4;
+      --accent-2: #fdba74;
+      --accent-glow: rgba(249, 168, 212, 0.35);
+    }
+    [data-theme="midnight"] {
+      --bg-base: #03050a;
+      --orb-1: rgba(59, 130, 246, 0.28);
+      --orb-2: rgba(99, 102, 241, 0.22);
+      --orb-3: rgba(30, 41, 59, 0.42);
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --accent-glow: rgba(96, 165, 250, 0.34);
+    }
+
+    /* Light Liquid Glass Overrides */
+    [data-mode="light"] {
+      --bg-base: #eef2ff;
+      --orb-1: rgba(129, 140, 248, 0.34);
+      --orb-2: rgba(244, 114, 182, 0.25);
+      --orb-3: rgba(56, 189, 248, 0.28);
+
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.9);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-border-specular: rgba(255, 255, 255, 0.9);
+
+      --text-primary: #0f172a;
+      --text-secondary: rgba(30, 41, 59, 0.8);
+      --text-muted: rgba(71, 85, 105, 0.72);
+      --input-bg: rgba(255, 255, 255, 0.74);
+      --chip-bg: rgba(15, 23, 42, 0.06);
+      --divider: rgba(15, 23, 42, 0.1);
+      --shadow-glass: 0 18px 40px -15px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --accent-contrast: #ffffff;
+    }
+    [data-mode="light"][data-theme="cozy"] {
+      --bg-base: #fff7ed;
+      --orb-1: rgba(251, 146, 60, 0.3);
+      --orb-2: rgba(253, 186, 116, 0.32);
+      --orb-3: rgba(252, 211, 77, 0.26);
+    }
+    [data-mode="light"][data-theme="crisp"] {
+      --bg-base: #f0f9ff;
+      --orb-1: rgba(56, 189, 248, 0.32);
+      --orb-2: rgba(125, 211, 252, 0.3);
+      --orb-3: rgba(165, 180, 252, 0.26);
+    }
+    [data-mode="light"][data-theme="sage"] {
+      --bg-base: #ecfdf5;
+      --orb-1: rgba(52, 211, 153, 0.28);
+      --orb-2: rgba(110, 231, 183, 0.26);
+      --orb-3: rgba(190, 242, 100, 0.22);
+    }
+    [data-mode="light"][data-theme="cyberpunk"] {
+      --bg-base: #fdf4ff;
+      --orb-1: rgba(232, 121, 249, 0.3);
+      --orb-2: rgba(34, 211, 238, 0.26);
+      --orb-3: rgba(244, 114, 182, 0.24);
+    }
+    [data-mode="light"][data-theme="rosegold"] {
+      --bg-base: #fff1f2;
+      --orb-1: rgba(251, 113, 133, 0.26);
+      --orb-2: rgba(253, 186, 116, 0.28);
+      --orb-3: rgba(249, 168, 212, 0.26);
+    }
+    [data-mode="light"][data-theme="midnight"] {
+      --bg-base: #e2e8f0;
+      --orb-1: rgba(96, 165, 250, 0.28);
+      --orb-2: rgba(129, 140, 248, 0.24);
+      --orb-3: rgba(148, 163, 184, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+    /* Animated Ambient Aurora Orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(92px);
+      opacity: 0.9;
+      transition: background 0.6s ease;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 52vw; height: 52vw; max-width: 720px; max-height: 720px;
+      top: -15%; left: -10%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+    }
+    .orb-2 {
+      width: 46vw; height: 46vw; max-width: 640px; max-height: 640px;
+      bottom: -15%; right: -10%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+    .orb-3 {
+      width: 38vw; height: 38vw; max-width: 540px; max-height: 540px;
+      top: 32%; left: 38%;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation-delay: -11s;
+      animation-duration: 25s;
+    }
+    @keyframes auroraDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(4%, -5%) scale(1.08); }
+      100% { transform: translate(-4%, 4%) scale(0.95); }
+    }
+
+    /* Glass Surfaces */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid var(--glass-border-specular);
+      box-shadow: var(--shadow-glass);
+    }
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .glass-input::placeholder { color: var(--text-muted); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 600;
+      box-shadow: 0 8px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .btn-accent:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-accent:active { transform: scale(0.97); }
+
+    .chip {
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .chip:hover { color: var(--text-primary); border-color: var(--glass-border-specular); }
+    .chip-active {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: 0 4px 16px -6px var(--accent-glow);
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+    .border-div { border-color: var(--divider); }
+
+    /* Streaming-App Poster Card (2:3) */
+    .poster-card {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
+    }
+    .poster-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: var(--glass-border-specular);
+      box-shadow: 0 26px 55px -18px rgba(0, 0, 0, 0.62), 0 0 0 1px var(--accent-glow);
+    }
+    .poster-card .poster-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .poster-card:hover .poster-img {
+      transform: scale(1.06);
+    }
+
+    select option { background: #0f172a; color: #f8fafc; }
+    [data-mode="light"] select option { background: #ffffff; color: #0f172a; }
+
+    .modal-enter { animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .toast-enter { animation: toastIn 0.25s ease; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
+
+    /* Floating Side Theme Dock (slides out on hover or click) */
+    .theme-dock {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      z-index: 60;
+      transform: translate(calc(100% - 42px), -50%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+    }
+    .theme-dock:hover,
+    .theme-dock.is-open {
+      transform: translate(0, -50%);
+    }
+    .theme-dock-handle {
+      width: 42px;
+      padding: 14px 0;
+      border-right: 0;
+      border-radius: 18px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .theme-dock-handle .handle-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .theme-dock-panel {
+      width: 276px;
+      border-right: 0;
+      border-radius: 22px 0 0 22px;
+    }
+
+    /* ============================================================
+       CHRISTMAS SEASON MODE — Unmistakable Snow Caps & Margin Snow
+       ============================================================ */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    body.christmas-mode #snow-canvas {
+      opacity: 1;
+    }
+
+    /* Active icy blue/white glow on Christmas header pill */
+    .xmas-pill-active {
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(186, 230, 253, 0.85)) !important;
+      color: #0c4a6e !important;
+      border-color: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 0 18px rgba(186, 230, 253, 0.72), 0 0 6px rgba(255, 255, 255, 0.85), inset 0 1px 0 #ffffff !important;
+    }
+
+    /* Soft snow switch styling inside dock */
+    .xmas-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .xmas-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #f8fafc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.christmas-mode .xmas-switch {
+      background: linear-gradient(135deg, #38bdf8, #bae6fd);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.65);
+    }
+    body.christmas-mode .xmas-switch::after {
+      transform: translateX(20px);
+    }
+
+    /* Thin, crisp snow caps along the top edge of headers, tabs, cards & banners */
+    .header-bar,
+    .sanctuary-banner,
+    .bento-tile,
+    .shortcut-card,
+    .tab-btn,
+    .poster-card {
+      position: relative;
+    }
+
+    /* Realistic, flowy drifted snow piles using inline SVG data masks — strictly inset inside rounded corners */
+    body.christmas-mode .header-bar::before,
+    body.christmas-mode .sanctuary-banner::before,
+    body.christmas-mode .bento-tile::before,
+    body.christmas-mode .shortcut-card::before,
+    body.christmas-mode .tab-btn::before,
+    body.christmas-mode .poster-card::before {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      background: no-repeat center top / 100% 100%;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.28));
+    }
+
+    /* Wide curved drift for Header Bar & Personal Sanctuary Banner */
+    body.christmas-mode .header-bar::before,
+    body.christmas-mode .sanctuary-banner::before {
+      top: -5px;
+      left: 20px;
+      right: 20px;
+      height: 18px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.98'/%3E%3Cstop offset='60%25' stop-color='%23eef8ff' stop-opacity='0.94'/%3E%3Cstop offset='100%25' stop-color='%23d4edfc' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0,9 C24,2 56,1 88,5 C120,9 152,3 188,2 C226,1 258,8 294,6 C332,4 364,1 402,4 C440,7 472,2 510,3 C548,4 576,6 600,9 C594,15 574,17 552,13 C528,9 506,19 478,15 C450,11 426,20 396,15 C366,10 338,18 308,13 C276,8 248,19 216,14 C184,9 156,18 124,13 C92,8 66,18 38,14 C18,11 6,13 0,9 Z'/%3E%3C/svg%3E");
+    }
+
+    /* Medium organic drift for Bento Tiles & Shortcut Cards */
+    body.christmas-mode .bento-tile::before,
+    body.christmas-mode .shortcut-card::before {
+      top: -4px;
+      left: 16px;
+      right: 16px;
+      height: 15px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.98'/%3E%3Cstop offset='62%25' stop-color='%23edf7ff' stop-opacity='0.93'/%3E%3Cstop offset='100%25' stop-color='%23d0ebfc' stop-opacity='0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0,8 C22,2 48,1 74,4 C102,7 130,2 162,2 C194,2 222,7 254,4 C286,1 324,2 360,8 C354,14 334,15 314,11 C292,7 268,18 240,13 C212,8 184,17 154,12 C122,7 96,17 66,12 C38,7 16,14 0,8 Z'/%3E%3C/svg%3E");
+    }
+
+    /* Compact pillowy drift for Poster Cards (clipped nicely inside 1.25rem corners) */
+    body.christmas-mode .poster-card::before {
+      top: -4px;
+      left: 14px;
+      right: 14px;
+      height: 13px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.98'/%3E%3Cstop offset='60%25' stop-color='%23edf7ff' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23cfeafd' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0,8 C18,2 42,1 66,4 C92,7 118,2 146,3 C174,4 206,1 240,8 C232,13 214,14 196,10 C176,6 154,16 128,11 C102,6 76,15 50,10 C28,6 12,13 0,8 Z'/%3E%3C/svg%3E");
+    }
+
+    /* Delicate scalloped snow puff for Navigation Tabs */
+    body.christmas-mode .tab-btn::before {
+      top: -3px;
+      left: 12px;
+      right: 12px;
+      height: 10px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.97'/%3E%3Cstop offset='65%25' stop-color='%23ecf7ff' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23cfeafd' stop-opacity='0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0,6 C16,1 38,1 58,3 C80,5 102,1 124,2 C142,3 154,4 160,6 C154,11 138,11 122,8 C104,5 86,12 66,8 C46,4 28,11 12,8 C4,6 1,8 0,6 Z'/%3E%3C/svg%3E");
+    }
+
+    /* Keep poster cards clipping inner images while letting top snow cap peek out cleanly */
+    body.christmas-mode .poster-card {
+      overflow: visible;
+    }
+    .poster-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+
+    /* Extra padding on nav rail so top snow caps never clip */
+    body.christmas-mode #nav-tabs {
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Full-viewport Side-Margin Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 max-w-[1440px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5 flex flex-col gap-4">
+    <!-- Top Glass Header -->
+    <header class="header-bar glass rounded-3xl px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg font-bold shadow-lg group-hover:scale-105 transition" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-contrast);">
+          ✦
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">Aether</h1>
+          <p class="text-[11px] text-mut mt-1">Liquid Glass Media Tracker · 2026</p>
+        </div>
+      </button>
+
+      <!-- Right Action Pills -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Prominent Christmas Season Mode Toggle Pill -->
+        <button
+          id="header-xmas-btn"
+          type="button"
+          onclick="toggleChristmasMode()"
+          class="chip px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+          title="Toggle Christmas Season Mode (Snow caps & falling side snow)"
+        >
+          <span>❄️</span>
+          <span>Christmas</span>
+        </button>
+
+        <!-- Light / Dark Toggle Pill -->
+        <button onclick="toggleMode()" class="chip px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5" title="Toggle Light / Dark Liquid Glass">
+          <span id="mode-icon">☀️</span>
+          <span id="mode-label" class="hidden sm:inline">Light</span>
+        </button>
+
+        <button onclick="openAddModal()" class="btn-accent px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+          <span class="text-base leading-none">+</span> <span>Add Entry</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Glass Navigation Rail -->
+    <nav id="nav-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 pt-1" aria-label="Main Navigation"></nav>
+
+    <!-- Filter Toolbar (shown on Library / Media / Up Next views) -->
+    <section id="filter-toolbar" class="hidden glass bento-tile rounded-3xl p-3.5 flex flex-col gap-3">
+      <div class="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
+        <div class="relative flex-1 max-w-lg">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-mut pointer-events-none">🔍</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search titles, genres, platforms, quotes, recommenders..."
+            class="glass-input w-full pl-9 pr-8 py-2 rounded-2xl text-xs sm:text-sm"
+            oninput="handleSearch(this.value)"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-mut hover:text-current">✕</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="mood-filter" onchange="moodFilter = this.value; renderView();" class="glass-input px-3 py-2 rounded-xl text-xs font-medium">
+            <option value="all">All Genres / Moods</option>
+          </select>
+          <select id="platform-filter" onchange="platformFilter = this.value; renderView();" class="glass-input px-3 py-2 rounded-xl text-xs font-medium">
+            <option value="all">All Platforms</option>
+          </select>
+          <select id="sort-select" onchange="sortBy = this.value; renderView();" class="glass-input px-3 py-2 rounded-xl text-xs font-medium">
+            <option value="updated">Sort: Recent</option>
+            <option value="rating">Sort: Rating</option>
+            <option value="title">Sort: Title A–Z</option>
+            <option value="progress">Sort: Progress %</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap" id="status-pills"></div>
+        <button onclick="resetFilters()" class="text-[11px] text-mut hover:text-current underline underline-offset-2">
+          Reset filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Dynamic Main View Container -->
+    <main id="view-container" class="flex flex-col gap-5 pb-6"></main>
+
+    <!-- Minimal Attribution Footer -->
+    <footer class="glass rounded-2xl px-4 py-3 text-[11px] text-mut flex flex-wrap items-center justify-between gap-2 mb-6">
+      <span>Aether · Personal Liquid Glass Media Tracker</span>
+      <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>Data powered by</span>
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium text-sec">TMDB</a>
+        <span>·</span>
+        <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium text-sec">RAWG</a>
+        <span>·</span>
+        <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium text-sec">TVmaze</a>
+        <span>·</span>
+        <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium text-sec">Jikan (MAL)</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Entry Modal (with Live API Auto-Fill) -->
+  <div id="entry-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass-strong rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col modal-enter overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-div">
+        <div>
+          <h2 id="modal-title" class="text-lg font-bold">Add Media Entry</h2>
+          <p class="text-[11px] text-mut">Use Live Auto-Fill to fetch poster art, episodes, genres &amp; summary</p>
+        </div>
+        <button onclick="closeEntryModal()" class="w-8 h-8 rounded-full chip flex items-center justify-center text-xs">✕</button>
+      </div>
+
+      <div class="overflow-y-auto p-5 sm:p-6 flex flex-col gap-5">
+        <!-- Live API Auto-Fill Bar -->
+        <div class="glass rounded-2xl p-3.5 flex flex-col gap-2.5">
+          <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+            <select id="api-search-type" class="glass-input px-3 py-2 rounded-xl text-xs font-semibold">
+              <option value="TV Shows">📺 TV (TVmaze · Free)</option>
+              <option value="Anime & Manga">✨ Anime (Jikan · Free)</option>
+              <option value="Manga">📖 Manga (Jikan · Free)</option>
+              <option value="Movies">🎬 Movie (TMDB Key)</option>
+              <option value="Video Games">🎮 Game (RAWG Key)</option>
+            </select>
+            <input
+              id="api-search-query"
+              type="text"
+              placeholder="Search live database to auto-fill (e.g., Severance, Frieren)..."
+              class="glass-input flex-1 px-3.5 py-2 rounded-xl text-xs"
+              oninput="debouncedApiSearch()"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); clearTimeout(apiSearchDebounce); runLiveApiSearch(); }"
+            />
+            <button type="button" onclick="clearTimeout(apiSearchDebounce); runLiveApiSearch();" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold shrink-0">
+              ⚡ Auto-Fill Search
+            </button>
+          </div>
+          <div id="api-search-status" class="hidden text-[11px] text-sec flex flex-wrap items-center gap-2"></div>
+          <div id="api-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+
+        <form id="entry-form" onsubmit="saveEntry(event)" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <input type="hidden" id="entry-id" />
+
+          <!-- Poster Preview Column -->
+          <div class="md:col-span-4 flex flex-col gap-3">
+            <div id="modal-poster-preview" class="poster-card w-full max-w-[210px] mx-auto"></div>
+            <div>
+              <label class="block text-[11px] text-sec font-medium mb-1">Poster Image URL</label>
+              <input type="url" id="f-poster" placeholder="https://..." oninput="updatePosterPreview()" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Fallback Emoji</label>
+                <input type="text" id="f-emoji" maxlength="4" placeholder="🎬" oninput="updatePosterPreview()" class="glass-input w-full px-2.5 py-2 rounded-xl text-xs text-center" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Fallback Style</label>
+                <select id="f-gradient" onchange="updatePosterPreview()" class="glass-input w-full px-2 py-2 rounded-xl text-xs">
+                  <option value="linear-gradient(155deg,#4f46e5,#7c3aed,#0f172a)">Aurora</option>
+                  <option value="linear-gradient(155deg,#ea580c,#f59e0b,#1c1917)">Sunset</option>
+                  <option value="linear-gradient(155deg,#0284c7,#06b6d4,#082f49)">Glacier</option>
+                  <option value="linear-gradient(155deg,#059669,#10b981,#064e3b)">Emerald</option>
+                  <option value="linear-gradient(155deg,#db2777,#9333ea,#09090b)">Cyber</option>
+                  <option value="linear-gradient(155deg,#e11d48,#fb7185,#1f2937)">Rose</option>
+                  <option value="linear-gradient(155deg,#334155,#1e293b,#020617)">Noir</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Fields Column -->
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <div>
+              <label class="block text-[11px] text-sec font-medium mb-1">Title *</label>
+              <input type="text" id="f-title" required placeholder="e.g., Dune: Part Two" oninput="updatePosterPreview()" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-medium" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Media Type</label>
+                <select id="f-type" onchange="syncDefaultUnit(); updatePosterPreview();" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+                  <option value="Movies">🎬 Movies</option>
+                  <option value="TV Shows">📺 TV Shows</option>
+                  <option value="Video Games">🎮 Video Games</option>
+                  <option value="Anime & Manga">✨ Anime & Manga</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Status</label>
+                <select id="f-status" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+                  <option value="Planned">Planned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Done">Done</option>
+                  <option value="Dropped">Dropped</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <label class="chip w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="f-priority" class="accent-amber-400 rounded" />
+                  <span>🔥 Up Next Queue</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Rating (1–10)</label>
+                <input type="number" id="f-rating" min="0" max="10" step="0.5" placeholder="8.5" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Current</label>
+                <input type="number" id="f-prog-cur" min="0" step="1" placeholder="0" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Total</label>
+                <input type="number" id="f-prog-tot" min="0" step="1" placeholder="12" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Unit</label>
+                <select id="f-prog-unit" class="glass-input w-full px-2.5 py-2 rounded-xl text-xs">
+                  <option value="ep">ep</option>
+                  <option value="hr">hr</option>
+                  <option value="film">film</option>
+                  <option value="vol">vol</option>
+                  <option value="ch">ch</option>
+                  <option value="%">%</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Platform / Where to Watch</label>
+                <input type="text" id="f-platform" placeholder="Netflix, Steam, Crunchyroll..." class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Who Recommended It</label>
+                <input type="text" id="f-recommender" placeholder="Sam, Reddit..." class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Rewatch / Reread Count</label>
+                <input type="number" id="f-rewatch" min="0" value="0" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Start Date</label>
+                <input type="date" id="f-start" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Finish Date</label>
+                <input type="date" id="f-finish" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-sec font-medium mb-1">Upcoming Release (Optional)</label>
+                <input type="date" id="f-upcoming" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-sec font-medium mb-1">Genres / Mood Tags</label>
+              <input type="text" id="f-tags" placeholder="Sci-Fi, Cozy, Thrilling..." class="glass-input w-full px-3 py-2 rounded-xl text-xs mb-1.5" />
+              <div class="flex flex-wrap gap-1" id="modal-mood-chips"></div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-sec font-medium mb-1">Mini Review / Favorite Quotes</label>
+              <textarea id="f-notes" rows="2" placeholder="Standout thoughts or a favorite quote..." class="glass-input w-full px-3 py-2 rounded-xl text-xs resize-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-div">
+              <button type="button" onclick="closeEntryModal()" class="chip px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
+              <button type="submit" class="btn-accent px-6 py-2 rounded-xl text-xs font-semibold">Save Entry</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entry Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div id="detail-content" class="glass-strong rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-enter"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Right-Edge Liquid Glass Theme Dock (Slides out on hover or click) -->
+  <aside id="theme-dock" class="theme-dock" aria-label="Theme Switcher Dock">
+    <button
+      type="button"
+      onclick="toggleThemeDock()"
+      class="theme-dock-handle glass-strong hover:opacity-95"
+      title="Hover or tap for Themes"
+    >
+      <span class="w-3.5 h-3.5 rounded-full border border-white/40 shadow" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));"></span>
+      <span class="handle-label text-sec">Themes</span>
+    </button>
+
+    <div class="theme-dock-panel glass-strong p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-sec">Theme Dock</p>
+          <p class="text-[10px] text-mut">Hover or tap handle to toggle</p>
+        </div>
+        <button type="button" onclick="toggleThemeDock(false)" class="w-6 h-6 rounded-full chip flex items-center justify-center text-[10px]" title="Pin closed">✕</button>
+      </div>
+
+      <!-- PROMINENT CHRISTMAS SEASON MODE SWITCH -->
+      <div class="glass rounded-2xl p-3 flex items-center justify-between gap-2 border border-sky-200/20">
+        <div class="min-w-0">
+          <p class="text-xs font-bold flex items-center gap-1.5"><span>❄️</span> <span>Christmas Season Mode</span></p>
+          <p class="text-[10px] text-mut">Snow caps &amp; side snowflakes</p>
+        </div>
+        <button
+          id="dock-xmas-switch"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Christmas Season Mode"
+          onclick="toggleChristmasMode()"
+          class="xmas-switch shrink-0"
+        ></button>
+      </div>
+
+      <!-- Light / Dark Mode Switch inside dock -->
+      <div class="flex items-center justify-between py-2 border-y border-div">
+        <span class="text-xs font-semibold">Appearance</span>
+        <button type="button" onclick="toggleMode()" class="chip px-3 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1.5">
+          <span id="dock-mode-icon">☀️</span>
+          <span id="dock-mode-label">Light</span>
+        </button>
+      </div>
+
+      <!-- 7 Theme Presets -->
+      <div>
+        <p class="text-[10px] uppercase tracking-wider font-bold text-mut mb-2">Presets</p>
+        <div class="grid grid-cols-2 gap-1.5" id="theme-presets-grid"></div>
+      </div>
+
+      <!-- Live Custom Accent Color Picker -->
+      <div class="pt-3 border-t border-div flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold">Custom Accent</p>
+          <p class="text-[10px] text-mut">Live updates glow</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="color" id="accent-picker" value="#818cf8" oninput="setCustomAccent(this.value)" class="w-8 h-8 rounded-xl cursor-pointer bg-transparent border-0" />
+          <button type="button" onclick="resetCustomAccent()" class="text-[10px] text-mut hover:underline">Reset</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // ---------- STORAGE KEYS ----------
+    const KEYS = {
+      items: 'aether_v3_items',
+      goals: 'aether_v3_goals',
+      theme: 'aether_v3_theme',
+      mode: 'aether_v3_mode',
+      accent: 'aether_v3_accent',
+      userName: 'aether_v3_username',
+      clockFormat: 'aether_v3_clockfmt',
+      tmdbKey: 'aether_v3_tmdb_key',
+      rawgKey: 'aether_v3_rawg_key',
+      christmasMode: 'aether_v3_christmas'
+    };
+
+    const THEMES = [
+      { id: 'liquid', name: 'Liquid Glass', swatch: 'linear-gradient(135deg,#818cf8,#38bdf8)', accent: '#818cf8' },
+      { id: 'cozy', name: 'Cozy Orange', swatch: 'linear-gradient(135deg,#fb923c,#fbbf24)', accent: '#fb923c' },
+      { id: 'crisp', name: 'Crisp Blue', swatch: 'linear-gradient(135deg,#38bdf8,#60a5fa)', accent: '#38bdf8' },
+      { id: 'sage', name: 'Emerald Sage', swatch: 'linear-gradient(135deg,#34d399,#a3e635)', accent: '#34d399' },
+      { id: 'cyberpunk', name: 'Cyberpunk', swatch: 'linear-gradient(135deg,#f472b6,#22d3ee)', accent: '#f472b6' },
+      { id: 'rosegold', name: 'Rose Gold', swatch: 'linear-gradient(135deg,#f9a8d4,#fdba74)', accent: '#f9a8d4' },
+      { id: 'midnight', name: 'Midnight', swatch: 'linear-gradient(135deg,#60a5fa,#a78bfa)', accent: '#60a5fa' }
+    ];
+
+    const TABS = [
+      { id: 'home', label: 'Home', icon: '⌂' },
+      { id: 'all', label: 'All Library', icon: '◈' },
+      { id: 'Movies', label: 'Movies', icon: '🎬' },
+      { id: 'TV Shows', label: 'TV Shows', icon: '📺' },
+      { id: 'Video Games', label: 'Video Games', icon: '🎮' },
+      { id: 'Anime & Manga', label: 'Anime & Manga', icon: '✨' },
+      { id: 'upnext', label: 'Up Next', icon: '🔥' },
+      { id: 'stats', label: 'Stats & Insights', icon: '📊' },
+      { id: 'settings', label: 'Settings / API Keys', icon: '⚙️' }
+    ];
+
+    const PRESET_MOODS = ['Sci-Fi', 'Fantasy', 'Cozy', 'Thrilling', 'Drama', 'Dark', 'Hype', 'Nostalgic', 'Comedy', 'Thought-Provoking'];
+
+    const DEFAULT_GOALS = { 'Movies': 16, 'TV Shows': 8, 'Video Games': 6, 'Anime & Manga': 10 };
+
+    const isoOffsetDays = (offset) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().split('T')[0];
+    };
+
+    const SAMPLE_DATA = [
+      {
+        id: 's1', title: 'Dune: Part Two', type: 'Movies', status: 'Done', priority: false,
+        rating: 9.5, progCur: 1, progTot: 1, progUnit: 'film',
+        startDate: '2026-02-14', finishDate: isoOffsetDays(-1), upcomingDate: '', platform: 'Cinema / 4K',
+        tags: ['Sci-Fi', 'Hype', 'Thought-Provoking'], recommender: 'Sam', rewatch: 2,
+        posterUrl: '', emoji: '🏜️', gradient: 'linear-gradient(155deg,#ea580c,#f59e0b,#1c1917)',
+        notes: 'May thy knife chip and shatter. Monumental scale and thunderous sound design.',
+        updatedAt: Date.now() - 86400000 * 1
+      },
+      {
+        id: 's2', title: 'Past Lives', type: 'Movies', status: 'Done', priority: false,
+        rating: 9.0, progCur: 1, progTot: 1, progUnit: 'film',
+        startDate: '2026-03-10', finishDate: isoOffsetDays(-3), upcomingDate: '', platform: 'MUBI',
+        tags: ['Drama', 'Nostalgic', 'Cozy'], recommender: 'Maya', rewatch: 1,
+        posterUrl: '', emoji: '🌆', gradient: 'linear-gradient(155deg,#e11d48,#fb7185,#1f2937)',
+        notes: 'Quiet, aching, and deeply human meditation on In-Yun.',
+        updatedAt: Date.now() - 86400000 * 3
+      },
+      {
+        id: 's3', title: 'Blade Runner 2049', type: 'Movies', status: 'Planned', priority: true,
+        rating: 9.0, progCur: 0, progTot: 1, progUnit: 'film',
+        startDate: '', finishDate: '', upcomingDate: isoOffsetDays(9), platform: 'Apple TV',
+        tags: ['Sci-Fi', 'Dark', 'Thought-Provoking'], recommender: 'Film Club', rewatch: 0,
+        posterUrl: '', emoji: '🌧️', gradient: 'linear-gradient(155deg,#0284c7,#06b6d4,#082f49)',
+        notes: 'All the best memories are hers. Saved for a rainy Friday night IMAX revival.',
+        updatedAt: Date.now() - 86400000 * 5
+      },
+      {
+        id: 's4', title: 'Interstellar', type: 'Movies', status: 'Done', priority: false,
+        rating: 9.5, progCur: 1, progTot: 1, progUnit: 'film',
+        startDate: '2026-01-09', finishDate: isoOffsetDays(-12), upcomingDate: '', platform: '4K Blu-ray',
+        tags: ['Sci-Fi', 'Drama', 'Thought-Provoking'], recommender: 'Self', rewatch: 3,
+        posterUrl: '', emoji: '🪐', gradient: 'linear-gradient(155deg,#1e3a8a,#4f46e5,#020617)',
+        notes: 'Love is the one thing we are capable of perceiving that transcends time and space.',
+        updatedAt: Date.now() - 86400000 * 12
+      },
+      {
+        id: 's5', title: 'Severance (S2)', type: 'TV Shows', status: 'In Progress', priority: true,
+        rating: 9.5, progCur: 7, progTot: 10, progUnit: 'ep',
+        startDate: isoOffsetDays(-14), finishDate: '', upcomingDate: isoOffsetDays(2), platform: 'Apple TV+',
+        tags: ['Thrilling', 'Sci-Fi', 'Dark'], recommender: 'Dan', rewatch: 0,
+        posterUrl: '', emoji: '🏢', gradient: 'linear-gradient(155deg,#334155,#1e293b,#020617)',
+        notes: 'Please try to enjoy each fact equally. Every corridor shot drips with tension.',
+        updatedAt: Date.now()
+      },
+      {
+        id: 's6', title: 'Andor', type: 'TV Shows', status: 'Done', priority: false,
+        rating: 9.5, progCur: 12, progTot: 12, progUnit: 'ep',
+        startDate: '2026-04-02', finishDate: isoOffsetDays(-2), upcomingDate: '', platform: 'Disney+',
+        tags: ['Sci-Fi', 'Thrilling', 'Drama'], recommender: 'Chris', rewatch: 1,
+        posterUrl: '', emoji: '🌟', gradient: 'linear-gradient(155deg,#4f46e5,#7c3aed,#0f172a)',
+        notes: 'One way out! Sharpest prestige writing in ages.',
+        updatedAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 's7', title: 'The Bear (S3)', type: 'TV Shows', status: 'Dropped', priority: false,
+        rating: 6.5, progCur: 4, progTot: 10, progUnit: 'ep',
+        startDate: '2026-06-01', finishDate: '', upcomingDate: '', platform: 'Disney+',
+        tags: ['Drama'], recommender: 'Internet', rewatch: 0,
+        posterUrl: '', emoji: '🍳', gradient: 'linear-gradient(155deg,#059669,#10b981,#064e3b)',
+        notes: 'Gorgeous craft, just too stressful for right now.',
+        updatedAt: Date.now() - 86400000 * 14
+      },
+      {
+        id: 's8', title: 'Shōgun', type: 'TV Shows', status: 'Done', priority: false,
+        rating: 9.0, progCur: 10, progTot: 10, progUnit: 'ep',
+        startDate: '2026-02-28', finishDate: isoOffsetDays(-8), upcomingDate: '', platform: 'Disney+',
+        tags: ['Drama', 'Thrilling', 'Dark'], recommender: 'Elena', rewatch: 0,
+        posterUrl: '', emoji: '⛩️', gradient: 'linear-gradient(155deg,#991b1b,#450a0a,#09090b)',
+        notes: 'Lush cinematography and taut court intrigue.',
+        updatedAt: Date.now() - 86400000 * 8
+      },
+      {
+        id: 's9', title: 'Elden Ring: Shadow of the Erdtree', type: 'Video Games', status: 'In Progress', priority: true,
+        rating: 9.5, progCur: 28, progTot: 45, progUnit: 'hr',
+        startDate: isoOffsetDays(-9), finishDate: '', upcomingDate: '', platform: 'PS5',
+        tags: ['Fantasy', 'Dark', 'Hype'], recommender: 'Liam', rewatch: 0,
+        posterUrl: '', emoji: '⚔️', gradient: 'linear-gradient(155deg,#ea580c,#7c2d12,#0c0a09)',
+        notes: 'Unmatched vertical map design and atmosphere.',
+        updatedAt: Date.now()
+      },
+      {
+        id: 's10', title: 'Hades II', type: 'Video Games', status: 'Done', priority: false,
+        rating: 9.0, progCur: 32, progTot: 32, progUnit: 'hr',
+        startDate: '2026-05-01', finishDate: isoOffsetDays(-4), upcomingDate: '', platform: 'Steam',
+        tags: ['Fantasy', 'Hype', 'Cozy'], recommender: 'Self', rewatch: 1,
+        posterUrl: '', emoji: '🔥', gradient: 'linear-gradient(155deg,#059669,#0d9488,#042f2e)',
+        notes: 'Impossible to stop at just one more run. Soundtrack is electric.',
+        updatedAt: Date.now() - 86400000 * 4
+      },
+      {
+        id: 's11', title: 'Balatro', type: 'Video Games', status: 'Planned', priority: true,
+        rating: 0, progCur: 0, progTot: 20, progUnit: 'hr',
+        startDate: '', finishDate: '', upcomingDate: '', platform: 'Switch',
+        tags: ['Cozy', 'Hype'], recommender: 'Ben', rewatch: 0,
+        posterUrl: '', emoji: '🃏', gradient: 'linear-gradient(155deg,#db2777,#9333ea,#09090b)',
+        notes: 'Saved for holiday flights.',
+        updatedAt: Date.now() - 86400000 * 6
+      },
+      {
+        id: 's12', title: "Frieren: Beyond Journey's End", type: 'Anime & Manga', status: 'Done', priority: false,
+        rating: 10.0, progCur: 28, progTot: 28, progUnit: 'ep',
+        startDate: '2026-01-20', finishDate: isoOffsetDays(-1), upcomingDate: '', platform: 'Crunchyroll',
+        tags: ['Fantasy', 'Cozy', 'Nostalgic'], recommender: 'Hannah', rewatch: 1,
+        posterUrl: '', emoji: '🍃', gradient: 'linear-gradient(155deg,#10b981,#38bdf8,#064e3b)',
+        notes: 'It is just a mere ten-year journey. A gentle masterwork on memory and grief.',
+        updatedAt: Date.now() - 86400000 * 1
+      },
+      {
+        id: 's13', title: 'Dandadan', type: 'Anime & Manga', status: 'In Progress', priority: true,
+        rating: 8.5, progCur: 8, progTot: 12, progUnit: 'ep',
+        startDate: isoOffsetDays(-5), finishDate: '', upcomingDate: isoOffsetDays(4), platform: 'Netflix',
+        tags: ['Hype', 'Comedy', 'Sci-Fi'], recommender: 'Kai', rewatch: 0,
+        posterUrl: '', emoji: '👽', gradient: 'linear-gradient(155deg,#db2777,#f43f5e,#1f2937)',
+        notes: 'Wild animation energy and genuinely heartfelt leads.',
+        updatedAt: Date.now()
+      },
+      {
+        id: 's14', title: 'Vagabond (Manga)', type: 'Anime & Manga', status: 'Planned', priority: false,
+        rating: 0, progCur: 0, progTot: 37, progUnit: 'vol',
+        startDate: '', finishDate: '', upcomingDate: '', platform: 'Viz',
+        tags: ['Thought-Provoking', 'Drama', 'Dark'], recommender: 'Reddit', rewatch: 0,
+        posterUrl: '', emoji: '🗡️', gradient: 'linear-gradient(155deg,#475569,#1e293b,#09090b)',
+        notes: 'All truly strong people are kind. Inoue’s brushwork looks museum-grade.',
+        updatedAt: Date.now() - 86400000 * 10
+      }
+    ];
+
+    // ---------- STATE ----------
+    let items = [];
+    let goals = { ...DEFAULT_GOALS };
+    let currentTab = 'home';
+    let searchQuery = '';
+    let statusFilter = 'All';
+    let moodFilter = 'all';
+    let platformFilter = 'all';
+    let sortBy = 'updated';
+    let chartInstances = {};
+    let userName = 'Alex';
+    let clockFormat = '12';
+    let tmdbKey = '';
+    let rawgKey = '';
+    let clockTimer = null;
+    let homePickId = null;
+    let quoteIndex = 0;
+    let apiResultsCache = [];
+    let apiSearchDebounce = null;
+
+    // Christmas Season Mode & Margin Snowfall state
+    let christmasMode = false;
+    let snowAnimId = null;
+    let snowflakes = [];
+
+    // ---------- INIT ----------
+    function init() {
+      const savedMode = localStorage.getItem(KEYS.mode) || 'dark';
+      const savedTheme = localStorage.getItem(KEYS.theme) || 'liquid';
+      const savedAccent = localStorage.getItem(KEYS.accent) || '';
+      const savedXmas = localStorage.getItem(KEYS.christmasMode) === 'true';
+
+      userName = localStorage.getItem(KEYS.userName) || 'Alex';
+      clockFormat = localStorage.getItem(KEYS.clockFormat) || '12';
+      tmdbKey = localStorage.getItem(KEYS.tmdbKey) || '';
+      rawgKey = localStorage.getItem(KEYS.rawgKey) || '';
+
+      setMode(savedMode, false);
+      setTheme(savedTheme, false);
+      if (savedAccent) setCustomAccent(savedAccent, false);
+      setChristmasMode(savedXmas, false);
+
+      try {
+        const raw = localStorage.getItem(KEYS.items);
+        items = raw ? JSON.parse(raw) : [...SAMPLE_DATA];
+      } catch (e) { items = [...SAMPLE_DATA]; }
+
+      try {
+        const rawG = localStorage.getItem(KEYS.goals);
+        goals = rawG ? JSON.parse(rawG) : { ...DEFAULT_GOALS };
+      } catch (e) { goals = { ...DEFAULT_GOALS }; }
+
+      renderThemeGrid();
+      renderTabs();
+      renderStatusPills();
+      populateFilterSelects();
+      renderModalMoodChips();
+      renderView();
+      startClockLoop();
+
+      window.addEventListener('resize', () => {
+        if (christmasMode) resizeSnowCanvas();
+      });
+
+      document.addEventListener('click', (e) => {
+        const dock = document.getElementById('theme-dock');
+        if (dock && dock.classList.contains('is-open') && !e.target.closest('#theme-dock')) {
+          dock.classList.remove('is-open');
+        }
+      });
+    }
+
+    function saveItems() { try { localStorage.setItem(KEYS.items, JSON.stringify(items)); } catch (e) {} }
+    function saveGoalsStorage() { try { localStorage.setItem(KEYS.goals, JSON.stringify(goals)); } catch (e) {} }
+
+    // ---------- CHRISTMAS SEASON MODE & SIDE-MARGIN SNOWFALL ----------
+    function toggleChristmasMode() {
+      setChristmasMode(!christmasMode, true);
+    }
+
+    function setChristmasMode(enabled, notify = true) {
+      christmasMode = Boolean(enabled);
+      localStorage.setItem(KEYS.christmasMode, christmasMode ? 'true' : 'false');
+      document.body.classList.toggle('christmas-mode', christmasMode);
+
+      const headerBtn = document.getElementById('header-xmas-btn');
+      if (headerBtn) {
+        headerBtn.classList.toggle('xmas-pill-active', christmasMode);
+      }
+      const dockSwitch = document.getElementById('dock-xmas-switch');
+      if (dockSwitch) {
+        dockSwitch.setAttribute('aria-checked', christmasMode ? 'true' : 'false');
+      }
+
+      if (christmasMode) {
+        startSnowfall();
+        if (notify) showToast('❄️ Christmas Season Mode enabled');
+      } else {
+        stopSnowfall();
+        if (notify) showToast('Christmas Season Mode off');
+      }
+    }
+
+    function resizeSnowCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      seedSnowflakes(canvas.width, canvas.height);
+    }
+
+    function seedSnowflakes(w, h) {
+      const count = 64;
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        const onLeft = i % 2 === 0;
+        const marginW = w * 0.18;
+        const x = onLeft ? Math.random() * marginW : w - Math.random() * marginW;
+        snowflakes.push({
+          x,
+          y: Math.random() * h,
+          r: 1.4 + Math.random() * 2.6,
+          vy: 0.35 + Math.random() * 0.75,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: 0.22 + Math.random() * 0.38,
+          side: onLeft ? 'left' : 'right',
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function startSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      resizeSnowCanvas();
+      if (snowAnimId) cancelAnimationFrame(snowAnimId);
+
+      const ctx = canvas.getContext('2d');
+      const tick = () => {
+        if (!christmasMode) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const marginW = w * 0.18;
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
+          f.phase += 0.015;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.22;
+
+          // Keep strictly within left 18% or right 18% margins
+          if (f.side === 'left') {
+            if (f.x < 0) f.x = marginW;
+            if (f.x > marginW) f.x = 0;
+          } else {
+            if (f.x < w - marginW) f.x = w;
+            if (f.x > w) f.x = w - marginW;
+          }
+
+          if (f.y > h + 6) {
+            f.y = -6;
+            f.x = f.side === 'left' ? Math.random() * marginW : w - Math.random() * marginW;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 249, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+        snowAnimId = requestAnimationFrame(tick);
+      };
+      snowAnimId = requestAnimationFrame(tick);
+    }
+
+    function stopSnowfall() {
+      if (snowAnimId) {
+        cancelAnimationFrame(snowAnimId);
+        snowAnimId = null;
+      }
+      const canvas = document.getElementById('snow-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // ---------- CLOCK & GREETING ----------
+    function startClockLoop() {
+      if (clockTimer) clearInterval(clockTimer);
+      updateHomeClock();
+      clockTimer = setInterval(updateHomeClock, 1000);
+    }
+
+    function updateHomeClock() {
+      const now = new Date();
+      const greetEl = document.getElementById('home-greeting-prefix');
+      const timeEl = document.getElementById('home-clock-time');
+      const dateEl = document.getElementById('home-clock-date');
+      if (greetEl) {
+        const hr = now.getHours();
+        greetEl.textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+      }
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString([], {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: clockFormat === '12'
+        });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString([], {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+      }
+    }
+
+    function setUserName(val) {
+      userName = (val || '').trim() || 'Alex';
+      localStorage.setItem(KEYS.userName, userName);
+      const label = document.getElementById('home-greeting-name');
+      if (label) label.textContent = userName;
+    }
+
+    function promptInlineName() {
+      const label = document.getElementById('home-greeting-name');
+      const input = document.getElementById('home-name-editor');
+      if (!label || !input) return;
+      label.classList.add('hidden');
+      input.classList.remove('hidden');
+      input.value = userName;
+      input.focus();
+      input.select();
+    }
+
+    function commitInlineName(val) {
+      setUserName(val);
+      const label = document.getElementById('home-greeting-name');
+      const input = document.getElementById('home-name-editor');
+      if (label && input) {
+        input.classList.add('hidden');
+        label.classList.remove('hidden');
+      }
+    }
+
+    function setClockFormat(fmt) {
+      clockFormat = fmt === '24' ? '24' : '12';
+      localStorage.setItem(KEYS.clockFormat, clockFormat);
+      if (currentTab === 'home') {
+        const btn = document.getElementById('home-clock-toggle');
+        if (btn) btn.textContent = clockFormat.toUpperCase() + 'H';
+      }
+      updateHomeClock();
+    }
+
+    // ---------- THEME & MODE ----------
+    function setMode(mode, notify = true) {
+      document.documentElement.setAttribute('data-mode', mode);
+      localStorage.setItem(KEYS.mode, mode);
+      const icon = document.getElementById('mode-icon');
+      const label = document.getElementById('mode-label');
+      const dockIcon = document.getElementById('dock-mode-icon');
+      const dockLabel = document.getElementById('dock-mode-label');
+      if (icon && label) {
+        icon.textContent = mode === 'dark' ? '☀️' : '🌙';
+        label.textContent = mode === 'dark' ? 'Light' : 'Dark';
+      }
+      if (dockIcon && dockLabel) {
+        dockIcon.textContent = mode === 'dark' ? '☀️' : '🌙';
+        dockLabel.textContent = mode === 'dark' ? 'Light' : 'Dark';
+      }
+      if (currentTab === 'stats') renderView();
+      if (notify) showToast(`${mode === 'dark' ? 'Dark' : 'Light'} Liquid Glass active`);
+    }
+
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute('data-mode') || 'dark';
+      setMode(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function setTheme(themeId, notify = true) {
+      document.documentElement.setAttribute('data-theme', themeId);
+      localStorage.setItem(KEYS.theme, themeId);
+      localStorage.removeItem(KEYS.accent);
+      document.documentElement.style.removeProperty('--accent');
+      document.documentElement.style.removeProperty('--accent-glow');
+
+      const found = THEMES.find(t => t.id === themeId);
+      const picker = document.getElementById('accent-picker');
+      if (picker && found) picker.value = found.accent;
+
+      renderThemeGrid();
+      if (currentTab === 'stats') renderView();
+      if (notify && found) showToast(`Theme: ${found.name}`);
+    }
+
+    function setCustomAccent(hex, notify = true) {
+      const res = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      document.documentElement.style.setProperty('--accent', hex);
+      if (res) {
+        document.documentElement.style.setProperty('--accent-glow', `rgba(${parseInt(res[1], 16)}, ${parseInt(res[2], 16)}, ${parseInt(res[3], 16)}, 0.4)`);
+      }
+      localStorage.setItem(KEYS.accent, hex);
+      const picker = document.getElementById('accent-picker');
+      if (picker) picker.value = hex;
+      if (currentTab === 'stats') renderView();
+      if (notify) showToast(`Accent updated to ${hex}`);
+    }
+
+    function resetCustomAccent() {
+      setTheme(document.documentElement.getAttribute('data-theme') || 'liquid', true);
+    }
+
+    function toggleThemeDock(force) {
+      const dock = document.getElementById('theme-dock');
+      if (!dock) return;
+      if (force === false) dock.classList.remove('is-open');
+      else if (force === true) dock.classList.add('is-open');
+      else dock.classList.toggle('is-open');
+    }
+
+    function renderThemeGrid() {
+      const active = document.documentElement.getAttribute('data-theme') || 'liquid';
+      const grid = document.getElementById('theme-presets-grid');
+      if (!grid) return;
+      grid.innerHTML = THEMES.map(t => `
+        <button onclick="setTheme('${t.id}')" class="flex items-center gap-2 px-2.5 py-2 rounded-xl text-[11px] font-medium ${active === t.id ? 'chip chip-active' : 'chip'}">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:${t.swatch}"></span>
+          <span class="truncate">${t.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // ---------- NAVIGATION & FILTERS ----------
+    function renderTabs() {
+      const nav = document.getElementById('nav-tabs');
+      if (!nav) return;
+      nav.innerHTML = TABS.map(t => {
+        const showCount = !['home', 'stats', 'settings'].includes(t.id);
+        const count = !showCount ? null
+          : t.id === 'all' ? items.length
+          : t.id === 'upnext' ? items.filter(i => i.priority && i.status !== 'Done' && i.status !== 'Dropped').length
+          : items.filter(i => i.type === t.id).length;
+        const active = currentTab === t.id;
+        return `
+          <button onclick="switchTab('${t.id}')" class="tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 shrink-0 ${active ? 'chip chip-active' : 'chip'}">
+            <span>${t.icon}</span>
+            <span>${t.label}</span>
+            ${count !== null ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 opacity-85">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderTabs();
+      const hideFilters = ['home', 'stats', 'settings'].includes(tab);
+      document.getElementById('filter-toolbar').classList.toggle('hidden', hideFilters);
+      renderView();
+    }
+
+    function renderStatusPills() {
+      const statuses = ['All', 'Planned', 'In Progress', 'Done', 'Dropped'];
+      document.getElementById('status-pills').innerHTML = statuses.map(s => `
+        <button onclick="statusFilter='${s}'; renderStatusPills(); renderView();" class="px-3 py-1 rounded-xl text-[11px] font-semibold ${statusFilter === s ? 'chip chip-active' : 'chip'}">
+          ${s}
+        </button>
+      `).join('');
+    }
+
+    function populateFilterSelects() {
+      const moods = new Set(PRESET_MOODS);
+      const platforms = new Set();
+      items.forEach(i => {
+        (i.tags || []).forEach(t => moods.add(t));
+        if (i.platform) platforms.add(i.platform);
+      });
+      const mf = document.getElementById('mood-filter');
+      if (mf) {
+        const prev = mf.value;
+        mf.innerHTML = `<option value="all">All Genres / Moods</option>` + Array.from(moods).sort().map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+        if (moods.has(prev)) mf.value = prev;
+      }
+      const pf = document.getElementById('platform-filter');
+      if (pf) {
+        const prev = pf.value;
+        pf.innerHTML = `<option value="all">All Platforms</option>` + Array.from(platforms).sort().map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+        if (platforms.has(prev)) pf.value = prev;
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
+      renderView();
+    }
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+    function resetFilters() {
+      statusFilter = 'All'; moodFilter = 'all'; platformFilter = 'all'; searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('mood-filter').value = 'all';
+      document.getElementById('platform-filter').value = 'all';
+      renderStatusPills();
+      renderView();
+    }
+
+    function getFilteredList() {
+      let list = [...items];
+      if (currentTab === 'upnext') list = list.filter(i => i.priority && i.status !== 'Done' && i.status !== 'Dropped');
+      else if (!['all', 'home', 'stats', 'settings'].includes(currentTab)) list = list.filter(i => i.type === currentTab);
+
+      if (searchQuery) {
+        list = list.filter(i =>
+          (i.title || '').toLowerCase().includes(searchQuery) ||
+          (i.notes || '').toLowerCase().includes(searchQuery) ||
+          (i.platform || '').toLowerCase().includes(searchQuery) ||
+          (i.recommender || '').toLowerCase().includes(searchQuery) ||
+          (i.tags || []).some(t => t.toLowerCase().includes(searchQuery))
+        );
+      }
+      if (statusFilter !== 'All') list = list.filter(i => i.status === statusFilter);
+      if (moodFilter !== 'all') list = list.filter(i => (i.tags || []).includes(moodFilter));
+      if (platformFilter !== 'all') list = list.filter(i => i.platform === platformFilter);
+
+      list.sort((a, b) => {
+        if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
+        if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
+        if (sortBy === 'progress') {
+          const pa = a.progTot ? a.progCur / a.progTot : 0;
+          const pb = b.progTot ? b.progCur / b.progTot : 0;
+          return pb - pa;
+        }
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      return list;
+    }
+
+    // ---------- HOME QUICK-ADD / SEARCH ----------
+    function handleHomeQuickAdd(e) {
+      e.preventDefault();
+      const input = document.getElementById('home-quick-title');
+      const title = (input.value || '').trim();
+      if (!title) return;
+      const type = document.getElementById('home-quick-type').value;
+
+      const defaults = {
+        'Movies': { emoji: '🎬', unit: 'film', tot: 1, grad: 'linear-gradient(155deg,#4f46e5,#7c3aed,#0f172a)' },
+        'TV Shows': { emoji: '📺', unit: 'ep', tot: 10, grad: 'linear-gradient(155deg,#0284c7,#06b6d4,#082f49)' },
+        'Video Games': { emoji: '🎮', unit: 'hr', tot: 25, grad: 'linear-gradient(155deg,#059669,#10b981,#064e3b)' },
+        'Anime & Manga': { emoji: '✨', unit: 'ep', tot: 12, grad: 'linear-gradient(155deg,#db2777,#9333ea,#09090b)' }
+      }[type];
+
+      items.unshift({
+        id: 'id_' + Date.now(),
+        title, type, status: 'Planned', priority: true,
+        rating: 0, progCur: 0, progTot: defaults.tot, progUnit: defaults.unit,
+        startDate: '', finishDate: '', upcomingDate: '', platform: '',
+        tags: [], recommender: '', rewatch: 0,
+        posterUrl: '', emoji: defaults.emoji, gradient: defaults.grad,
+        notes: '', updatedAt: Date.now()
+      });
+      saveItems();
+      input.value = '';
+      populateFilterSelects();
+      renderTabs();
+      renderView();
+      showToast(`Added "${title}" to ${type}`);
+    }
+
+    function searchLibraryFromHome() {
+      const val = (document.getElementById('home-quick-title')?.value || '').trim();
+      if (!val) return switchTab('all');
+      searchQuery = val.toLowerCase();
+      document.getElementById('search-input').value = val;
+      document.getElementById('clear-search-btn').classList.remove('hidden');
+      switchTab('all');
+    }
+
+    // ---------- RENDER ROUTER ----------
+    function renderView() {
+      const container = document.getElementById('view-container');
+      destroyCharts();
+
+      if (currentTab === 'home') { renderHomeBento(container); updateHomeClock(); return; }
+      if (currentTab === 'stats') { renderStatsDashboard(container); return; }
+      if (currentTab === 'settings') { renderSettingsView(container); return; }
+
+      const list = getFilteredList();
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="glass bento-tile rounded-3xl p-12 text-center">
+            <p class="text-4xl mb-3">🌌</p>
+            <h3 class="text-base font-bold mb-1">No matching titles found</h3>
+            <p class="text-xs text-sec mb-4">Add a new entry or adjust your active filters.</p>
+            <button onclick="resetFilters()" class="chip px-4 py-2 rounded-xl text-xs font-medium">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4 pt-1">
+          ${list.map(renderPosterCard).join('')}
+        </div>
+      `;
+    }
+
+    // ---------- HOME BENTO GRID ----------
+    function getQuotePool() {
+      const list = items.filter(i => (i.notes || '').trim().length > 10).map(i => ({
+        text: i.notes.trim(), title: i.title, type: i.type, id: i.id
+      }));
+      return list.length ? list : [{ text: 'Add a favorite quote or mini-review to any entry to feature it here.', title: 'Aether Library', type: 'Tip', id: null }];
+    }
+    function cycleHomeQuote() {
+      const pool = getQuotePool();
+      quoteIndex = (quoteIndex + 1) % pool.length;
+      renderView();
+    }
+    function shuffleHomePick() {
+      const pool = items.filter(i => i.status === 'Planned' || i.status === 'In Progress');
+      if (!pool.length) return;
+      let next = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && next.id === homePickId) next = pool.find(i => i.id !== homePickId) || next;
+      homePickId = next.id;
+      renderView();
+    }
+
+    function formatCountdown(dateStr) {
+      if (!dateStr) return '';
+      const target = new Date(dateStr + 'T19:00:00');
+      const diffMs = target.getTime() - Date.now();
+      if (diffMs <= 0) return 'Out Now';
+      const days = Math.floor(diffMs / 86400000);
+      const hrs = Math.floor((diffMs % 86400000) / 3600000);
+      return `${days}d ${hrs}h`;
+    }
+
+    function renderHomeBento(container) {
+      const counts = {
+        'Movies': items.filter(i => i.type === 'Movies').length,
+        'TV Shows': items.filter(i => i.type === 'TV Shows').length,
+        'Video Games': items.filter(i => i.type === 'Video Games').length,
+        'Anime & Manga': items.filter(i => i.type === 'Anime & Manga').length
+      };
+      const activeItems = items.filter(i => i.status === 'In Progress').sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const pickPool = items.filter(i => i.status === 'Planned' || i.status === 'In Progress');
+      const featured = pickPool.find(i => i.id === homePickId) || pickPool[0] || items[0] || null;
+      if (featured) homePickId = featured.id;
+
+      const quotes = getQuotePool();
+      const q = quotes[quoteIndex % quotes.length];
+
+      const upcoming = items
+        .filter(i => i.upcomingDate)
+        .sort((a, b) => new Date(a.upcomingDate) - new Date(b.upcomingDate))
+        .slice(0, 4);
+
+      const shortcuts = [
+        { type: 'Movies', icon: '🎬', grad: 'from-indigo-500/25 to-violet-500/10', count: counts['Movies'] },
+        { type: 'TV Shows', icon: '📺', grad: 'from-sky-500/25 to-cyan-500/10', count: counts['TV Shows'] },
+        { type: 'Video Games', icon: '🎮', grad: 'from-emerald-500/25 to-teal-500/10', count: counts['Video Games'] },
+        { type: 'Anime & Manga', icon: '✨', grad: 'from-pink-500/25 to-rose-500/10', count: counts['Anime & Manga'] }
+      ];
+
+      container.innerHTML = `
+        <!-- Greeting Hero Banner -->
+        <section class="sanctuary-banner glass rounded-3xl p-5 sm:p-7 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] font-semibold text-mut mb-1.5">Personal Sanctuary</p>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight flex flex-wrap items-center gap-x-2">
+                <span id="home-greeting-prefix">Good afternoon</span>,
+                <button type="button" onclick="promptInlineName()" id="home-greeting-name" class="underline decoration-dotted underline-offset-4 hover:opacity-80 transition">${esc(userName)}</button>
+                <input id="home-name-editor" type="text" class="hidden glass-input px-2.5 py-0.5 rounded-xl text-xl sm:text-3xl font-extrabold w-48" onblur="commitInlineName(this.value)" onkeydown="if(event.key==='Enter') this.blur(); if(event.key==='Escape') { this.value=userName; this.blur(); }" />
+              </h2>
+              <p id="home-clock-date" class="text-xs sm:text-sm text-sec mt-1.5">—</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
+                <span id="home-clock-time" class="font-display text-xl sm:text-2xl font-bold tabular-nums">--:--:--</span>
+                <button id="home-clock-toggle" type="button" onclick="setClockFormat(clockFormat === '12' ? '24' : '12')" class="chip px-2 py-1 rounded-lg text-[10px] font-bold">${clockFormat.toUpperCase()}H</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick-Add / Search Bar -->
+          <form onsubmit="handleHomeQuickAdd(event)" class="flex flex-col sm:flex-row gap-2">
+            <select id="home-quick-type" class="glass-input px-3 py-2.5 rounded-2xl text-xs font-semibold">
+              <option value="Movies">🎬 Movies</option>
+              <option value="TV Shows">📺 TV Shows</option>
+              <option value="Video Games">🎮 Video Games</option>
+              <option value="Anime & Manga">✨ Anime &amp; Manga</option>
+            </select>
+            <input id="home-quick-title" type="text" placeholder="Quick-add a title or search your library..." class="glass-input flex-1 px-4 py-2.5 rounded-2xl text-xs sm:text-sm" />
+            <div class="flex gap-2">
+              <button type="button" onclick="searchLibraryFromHome()" class="chip px-4 py-2.5 rounded-2xl text-xs font-semibold">🔍 Search</button>
+              <button type="submit" class="btn-accent px-5 py-2.5 rounded-2xl text-xs font-semibold">+ Quick Add</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4 Category Shortcut Tiles -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${shortcuts.map(s => `
+            <button type="button" onclick="switchTab('${s.type}')" class="shortcut-card glass rounded-3xl p-4 sm:p-5 text-left flex items-center justify-between gap-3 bg-gradient-to-br ${s.grad} hover:scale-[1.02] transition">
+              <div>
+                <p class="text-[11px] text-sec font-medium">${s.type}</p>
+                <p class="text-2xl sm:text-3xl font-extrabold mt-0.5">${s.count}</p>
+              </div>
+              <span class="text-3xl">${s.icon}</span>
+            </button>
+          `).join('')}
+        </section>
+
+        <!-- Bento Row: Pick For Me, Quote of the Day & Upcoming Releases -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Pick For Me -->
+          <div class="bento-tile glass rounded-3xl p-5 lg:col-span-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider font-bold text-mut">Pick For Me</p>
+                <h3 class="text-base font-bold">Tonight's Featured</h3>
+              </div>
+              <button type="button" onclick="shuffleHomePick()" class="chip px-3 py-1.5 rounded-xl text-xs font-semibold">🎲 Shuffle</button>
+            </div>
+            ${featured ? `
+              <div class="flex items-center gap-4">
+                <button type="button" onclick="openDetailModal('${featured.id}')" class="w-20 h-28 rounded-2xl overflow-hidden shrink-0 border border-white/15 shadow-lg hover:scale-105 transition">
+                  ${buildPosterArtwork(featured, true)}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusPillStyle(featured.status)}">${featured.status}</span>
+                  <h4 class="text-base font-extrabold truncate mt-1.5">${esc(featured.title)}</h4>
+                  <p class="text-xs text-sec mt-0.5">${featured.type}${featured.platform ? ` · ${esc(featured.platform)}` : ''}</p>
+                  <button type="button" onclick="openDetailModal('${featured.id}')" class="btn-accent mt-3 px-3.5 py-1.5 rounded-xl text-[11px]">Open Entry</button>
+                </div>
+              </div>
+            ` : `<p class="text-xs text-sec">Add a title to get suggestions.</p>`}
+          </div>
+
+          <!-- Quote of the Day -->
+          <div class="bento-tile glass rounded-3xl p-5 lg:col-span-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-mut">Quote of the Day</p>
+              <button type="button" onclick="cycleHomeQuote()" class="chip px-2.5 py-1 rounded-xl text-[11px] font-semibold">Next ↻</button>
+            </div>
+            <blockquote class="text-sm leading-relaxed italic text-sec">“${esc(q.text)}”</blockquote>
+            <div class="flex items-center justify-between text-[11px] text-mut pt-2 border-t border-div">
+              <span class="truncate font-semibold text-sec">${esc(q.title)}</span>
+              <span>${esc(q.type)}</span>
+            </div>
+          </div>
+
+          <!-- Upcoming Releases -->
+          <div class="bento-tile glass rounded-3xl p-5 lg:col-span-3 flex flex-col gap-3">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-mut">Upcoming Countdown</p>
+            <div class="flex flex-col gap-2">
+              ${upcoming.length ? upcoming.map(u => `
+                <button type="button" onclick="openDetailModal('${u.id}')" class="glass rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold truncate">${esc(u.title)}</p>
+                    <p class="text-[10px] text-mut">${esc(u.upcomingDate)}</p>
+                  </div>
+                  <span class="chip px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0">${formatCountdown(u.upcomingDate)}</span>
+                </button>
+              `).join('') : `<p class="text-xs text-mut">Set an upcoming release date on any entry to track it here.</p>`}
+            </div>
+          </div>
+        </section>
+
+        <!-- Continue Watching / Playing Strip -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">Continue Watching &amp; Playing</h3>
+            <button type="button" onclick="switchTab('all')" class="text-xs text-sec hover:underline">View All →</button>
+          </div>
+          ${activeItems.length ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4 pt-1">
+              ${activeItems.slice(0, 6).map(renderPosterCard).join('')}
+            </div>
+          ` : `<div class="glass rounded-3xl p-6 text-xs text-sec">Nothing currently in progress. Mark a title as <b>In Progress</b> to see it here!</div>`}
+        </section>
+      `;
+    }
+
+    // ---------- POSTER CARD HELPERS ----------
+    function statusPillStyle(status) {
+      if (status === 'Done') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35';
+      if (status === 'In Progress') return 'bg-sky-500/20 text-sky-300 border-sky-400/35';
+      if (status === 'Dropped') return 'bg-rose-500/20 text-rose-300 border-rose-400/35';
+      return 'bg-amber-500/20 text-amber-200 border-amber-400/35';
+    }
+
+    function buildPosterArtwork(item, compact = false) {
+      const grad = item.gradient || 'linear-gradient(155deg,#4f46e5,#7c3aed,#0f172a)';
+      const emoji = item.emoji || '✦';
+      if (item.posterUrl) {
+        return `<img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" class="poster-img w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div style="display:none; background:${grad};" class="w-full h-full items-center justify-center flex-col gap-2 p-3 text-center"><span class="${compact ? 'text-3xl' : 'text-5xl'}">${esc(emoji)}</span></div>`;
+      }
+      return `<div style="background:${grad};" class="poster-img w-full h-full flex items-center justify-center flex-col gap-2 p-3 text-center"><span class="${compact ? 'text-3xl' : 'text-5xl'} drop-shadow-lg">${esc(emoji)}</span></div>`;
+    }
+
+    function renderPosterCard(item) {
+      const pct = item.progTot > 0 ? Math.min(100, Math.round((item.progCur / item.progTot) * 100)) : 0;
+      return `
+        <article class="poster-card group cursor-pointer" onclick="openDetailModal('${item.id}')">
+          <div class="poster-card-inner">
+            ${buildPosterArtwork(item)}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/15"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border backdrop-blur-md ${statusPillStyle(item.status)}">${item.status}</span>
+              ${item.rating > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 text-amber-300 backdrop-blur-md">★ ${item.rating}</span>` : ''}
+            </div>
+
+            <!-- Bottom Metadata & Quick +1 -->
+            <div class="absolute bottom-0 left-0 right-0 p-3 flex flex-col gap-1.5">
+              <p class="text-[10px] text-white/70 font-medium truncate">${esc(item.type)}${item.priority ? ' · 🔥' : ''}</p>
+              <h3 class="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">${esc(item.title)}</h3>
+              ${item.progTot > 0 ? `
+                <div class="flex items-center gap-2 mt-0.5">
+                  <div class="flex-1 h-1.5 rounded-full bg-white/20 overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+                  </div>
+                  <span class="text-[10px] text-white/85 font-semibold shrink-0">${item.progCur}/${item.progTot}</span>
+                  ${item.progCur < item.progTot ? `<button type="button" onclick="event.stopPropagation(); quickStep('${item.id}');" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/20 hover:bg-white/35 text-white backdrop-blur-md transition">+1</button>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---------- STATS & INSIGHTS DASHBOARD ----------
+    function destroyCharts() {
+      Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch (e) {} });
+      chartInstances = {};
+    }
+
+    function updateGoal(type, val) {
+      goals[type] = Math.max(1, parseInt(val, 10) || 1);
+      saveGoalsStorage();
+      renderView();
+    }
+
+    function renderStatsDashboard(container) {
+      const done = items.filter(i => i.status === 'Done');
+      const avgRating = items.filter(i => i.rating > 0).length
+        ? (items.filter(i => i.rating > 0).reduce((s, i) => s + i.rating, 0) / items.filter(i => i.rating > 0).length).toFixed(1)
+        : '—';
+
+      const typeLabels = ['Movies', 'TV Shows', 'Video Games', 'Anime & Manga'];
+      const typeCounts = typeLabels.map(t => items.filter(i => i.type === t).length);
+      const statusLabels = ['Planned', 'In Progress', 'Done', 'Dropped'];
+      const statusCounts = statusLabels.map(s => items.filter(i => i.status === s).length);
+
+      container.innerHTML = `
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bento-tile glass rounded-3xl p-5"><p class="text-[11px] text-mut">Total Entries</p><p class="text-3xl font-extrabold mt-1">${items.length}</p></div>
+          <div class="bento-tile glass rounded-3xl p-5"><p class="text-[11px] text-mut">Completed</p><p class="text-3xl font-extrabold mt-1">${done.length}</p></div>
+          <div class="bento-tile glass rounded-3xl p-5"><p class="text-[11px] text-mut">In Progress</p><p class="text-3xl font-extrabold mt-1">${items.filter(i => i.status === 'In Progress').length}</p></div>
+          <div class="bento-tile glass rounded-3xl p-5"><p class="text-[11px] text-mut">Average Rating</p><p class="text-3xl font-extrabold mt-1">${avgRating}</p></div>
+        </section>
+
+        <section class="bento-tile glass rounded-3xl p-5 flex flex-col gap-4">
+          <h3 class="text-base font-bold">2026 Yearly Goals</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${typeLabels.map(t => {
+              const cur = done.filter(i => i.type === t).length;
+              const target = goals[t] || 10;
+              const pct = Math.min(100, Math.round((cur / target) * 100));
+              return `
+                <div class="glass rounded-2xl p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between text-xs font-semibold">
+                    <span>${t}</span>
+                    <span>${cur} / ${target}</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div></div>
+                  <label class="text-[10px] text-mut flex items-center justify-between">Target:
+                    <input type="number" min="1" value="${target}" onchange="updateGoal('${t}', this.value)" class="glass-input w-16 px-2 py-0.5 rounded-lg text-[10px] text-right" />
+                  </label>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bento-tile glass rounded-3xl p-5">
+            <h3 class="text-sm font-bold mb-3">Media Type Breakdown</h3>
+            <div class="h-64"><canvas id="chart-types"></canvas></div>
+          </div>
+          <div class="bento-tile glass rounded-3xl p-5">
+            <h3 class="text-sm font-bold mb-3">Completion Status</h3>
+            <div class="h-64"><canvas id="chart-status"></canvas></div>
+          </div>
+        </section>
+      `;
+
+      const isLight = document.documentElement.getAttribute('data-mode') === 'light';
+      const labelColor = isLight ? '#334155' : '#cbd5e1';
+
+      if (window.Chart) {
+        const ctxT = document.getElementById('chart-types');
+        if (ctxT) {
+          chartInstances.types = new Chart(ctxT, {
+            type: 'doughnut',
+            data: {
+              labels: typeLabels,
+              datasets: [{ data: typeCounts, backgroundColor: ['#818cf8', '#38bdf8', '#34d399', '#f472b6'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: labelColor } } } }
+          });
+        }
+        const ctxS = document.getElementById('chart-status');
+        if (ctxS) {
+          chartInstances.status = new Chart(ctxS, {
+            type: 'bar',
+            data: {
+              labels: statusLabels,
+              datasets: [{ label: 'Titles', data: statusCounts, backgroundColor: ['#fbbf24', '#38bdf8', '#34d399', '#fb7185'], borderRadius: 10 }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: labelColor }, grid: { display: false } },
+                y: { ticks: { color: labelColor, precision: 0 }, grid: { color: 'rgba(148,163,184,0.12)' } }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    // ---------- SETTINGS / API KEYS VIEW ----------
+    function renderSettingsView(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <section class="bento-tile glass rounded-3xl p-6 flex flex-col gap-4">
+            <div>
+              <h2 class="text-lg font-bold">API Keys &amp; Live Search</h2>
+              <p class="text-xs text-sec mt-1">Keys are stored strictly in your browser's <code>localStorage</code> and excluded from JSON backups.</p>
+            </div>
+            <div>
+              <label class="block text-xs text-sec mb-1">TMDB API Key v3 (for Movies &amp; TV fallback)</label>
+              <div class="flex gap-2">
+                <input type="password" id="settings-tmdb-key" value="${esc(tmdbKey)}" placeholder="Paste your free TMDB key..." oninput="tmdbKey=this.value.trim(); localStorage.setItem(KEYS.tmdbKey, tmdbKey);" class="glass-input flex-1 px-3.5 py-2.5 rounded-xl text-xs" />
+                <button type="button" onclick="testApiKey('tmdb')" class="chip px-3 py-2 rounded-xl text-xs font-semibold shrink-0">Test Key</button>
+              </div>
+              <p id="tmdb-test-status" class="hidden text-[11px] mt-1.5"></p>
+            </div>
+            <div>
+              <label class="block text-xs text-sec mb-1">RAWG API Key (for Video Games)</label>
+              <div class="flex gap-2">
+                <input type="password" id="settings-rawg-key" value="${esc(rawgKey)}" placeholder="Paste your free RAWG key..." oninput="rawgKey=this.value.trim(); localStorage.setItem(KEYS.rawgKey, rawgKey);" class="glass-input flex-1 px-3.5 py-2.5 rounded-xl text-xs" />
+                <button type="button" onclick="testApiKey('rawg')" class="chip px-3 py-2 rounded-xl text-xs font-semibold shrink-0">Test Key</button>
+              </div>
+              <p id="rawg-test-status" class="hidden text-[11px] mt-1.5"></p>
+            </div>
+            <button type="button" onclick="showToast('API keys saved to localStorage')" class="btn-accent py-2.5 rounded-xl text-xs font-semibold">Save Keys</button>
+            <p class="text-[10px] text-mut leading-relaxed pt-2 border-t border-div">
+              This product uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">TMDB API</a> but is not endorsed or certified by TMDB. Video game data &amp; imagery provided by <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">RAWG</a>. TV &amp; Anime/Manga powered by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">TVmaze</a> and <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">Jikan v4</a>.
+            </p>
+          </section>
+
+          <!-- Backup & Reset -->
+          <section class="bento-tile glass rounded-3xl p-6 flex flex-col gap-4">
+            <div>
+              <h2 class="text-lg font-bold">Backup &amp; Library</h2>
+              <p class="text-xs text-sec mt-1">Export or restore your media library as a safe JSON file.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportData()" class="btn-accent px-4 py-2.5 rounded-xl text-xs font-semibold">⬇ Export JSON Backup</button>
+              <label class="chip px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                ⬆ Import JSON Backup
+                <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-div">
+              <button type="button" onclick="restoreSamples()" class="chip px-4 py-2 rounded-xl text-xs font-semibold">↺ Restore Sample Data</button>
+              <button type="button" onclick="clearLibrary()" class="chip px-4 py-2 rounded-xl text-xs font-semibold text-rose-400">🗑 Clear Library</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ---------- LIVE API AUTO-FILL SEARCH (HARDENED) ----------
+    function debouncedApiSearch() {
+      clearTimeout(apiSearchDebounce);
+      const q = (document.getElementById('api-search-query')?.value || '').trim();
+      const statusEl = document.getElementById('api-search-status');
+      const resEl = document.getElementById('api-search-results');
+      if (q.length < 2) {
+        if (statusEl) statusEl.classList.add('hidden');
+        if (resEl) resEl.classList.add('hidden');
+        return;
+      }
+      apiSearchDebounce = setTimeout(() => runLiveApiSearch(), 350);
+    }
+
+    function setApiStatus(html, tone = 'neutral') {
+      const statusEl = document.getElementById('api-search-status');
+      if (!statusEl) return;
+      statusEl.classList.remove('hidden', 'text-rose-400', 'text-amber-300', 'text-emerald-400', 'text-sec');
+      statusEl.classList.add(
+        tone === 'error' ? 'text-rose-400' :
+        tone === 'warn' ? 'text-amber-300' :
+        tone === 'ok' ? 'text-emerald-400' : 'text-sec'
+      );
+      statusEl.innerHTML = html;
+    }
+
+    function goToSettingsFromModal() {
+      closeEntryModal();
+      switchTab('settings');
+    }
+
+    async function testApiKey(provider) {
+      const el = document.getElementById(`${provider}-test-status`);
+      if (!el) return;
+      el.classList.remove('hidden', 'text-emerald-400', 'text-rose-400', 'text-sec');
+      el.classList.add('text-sec');
+
+      if (provider === 'tmdb') {
+        const key = (document.getElementById('settings-tmdb-key')?.value || '').trim();
+        if (!key) {
+          el.classList.replace('text-sec', 'text-rose-400');
+          el.textContent = '⚠ Please paste a TMDB API key first.';
+          return;
+        }
+        el.textContent = 'Testing TMDB key...';
+        try {
+          const resp = await fetch(`https://api.themoviedb.org/3/configuration?api_key=${encodeURIComponent(key)}`);
+          if (resp.status === 401 || resp.status === 403) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = '✕ Invalid or unauthorized TMDB key (401/403).';
+          } else if (resp.status === 429) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = '⚠ TMDB rate limit reached. Try again in a moment.';
+          } else if (!resp.ok) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = `✕ TMDB error (${resp.status}).`;
+          } else {
+            tmdbKey = key;
+            localStorage.setItem(KEYS.tmdbKey, tmdbKey);
+            el.classList.replace('text-sec', 'text-emerald-400');
+            el.textContent = '✓ TMDB key verified and saved!';
+          }
+        } catch (err) {
+          el.classList.replace('text-sec', 'text-rose-400');
+          el.textContent = '✕ Network error while contacting TMDB.';
+        }
+      } else if (provider === 'rawg') {
+        const key = (document.getElementById('settings-rawg-key')?.value || '').trim();
+        if (!key) {
+          el.classList.replace('text-sec', 'text-rose-400');
+          el.textContent = '⚠ Please paste a RAWG API key first.';
+          return;
+        }
+        el.textContent = 'Testing RAWG key...';
+        try {
+          const resp = await fetch(`https://api.rawg.io/api/games?key=${encodeURIComponent(key)}&page_size=1`);
+          if (resp.status === 401 || resp.status === 403) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = '✕ Invalid or unauthorized RAWG key (401/403).';
+          } else if (resp.status === 429) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = '⚠ RAWG rate limit reached. Try again later.';
+          } else if (!resp.ok) {
+            el.classList.replace('text-sec', 'text-rose-400');
+            el.textContent = `✕ RAWG error (${resp.status}).`;
+          } else {
+            rawgKey = key;
+            localStorage.setItem(KEYS.rawgKey, rawgKey);
+            el.classList.replace('text-sec', 'text-emerald-400');
+            el.textContent = '✓ RAWG key verified and saved!';
+          }
+        } catch (err) {
+          el.classList.replace('text-sec', 'text-rose-400');
+          el.textContent = '✕ Network error while contacting RAWG.';
+        }
+      }
+    }
+
+    async function runLiveApiSearch() {
+      const q = (document.getElementById('api-search-query').value || '').trim();
+      const mode = document.getElementById('api-search-type').value;
+      const resEl = document.getElementById('api-search-results');
+
+      if (!q) {
+        setApiStatus('Enter a title to search.', 'warn');
+        resEl.classList.add('hidden');
+        return;
+      }
+
+      setApiStatus(`Searching ${esc(mode)}...`, 'neutral');
+      resEl.classList.add('hidden');
+      apiResultsCache = [];
+
+      try {
+        if (mode === 'TV Shows') {
+          let usedFallback = false;
+          try {
+            const resp = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);
+            if (resp.status === 429) throw new Error('RATE_LIMIT');
+            if (!resp.ok) throw new Error('TVMAZE_FAIL');
+            const data = await resp.json();
+            apiResultsCache = data.slice(0, 6).map(r => ({
+              title: r.show.name,
+              type: 'TV Shows',
+              posterUrl: r.show.image ? (r.show.image.medium || r.show.image.original) : '',
+              progTot: 0,
+              progUnit: 'ep',
+              platform: r.show.network?.name || r.show.webChannel?.name || '',
+              tags: r.show.genres || [],
+              notes: (r.show.summary || '').replace(/<[^>]+>/g, '').slice(0, 220),
+              year: (r.show.premiered || '').slice(0, 4)
+            }));
+          } catch (tvErr) {
+            if (tmdbKey) {
+              usedFallback = true;
+              const fbResp = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(q)}`);
+              if (fbResp.status === 401 || fbResp.status === 403) {
+                setApiStatus(`TVmaze unavailable &amp; TMDB key is invalid. <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Open Settings</button>`, 'error');
+                return;
+              }
+              if (fbResp.status === 429) {
+                setApiStatus('Rate limit reached on TV fallback. Please wait a moment.', 'warn');
+                return;
+              }
+              if (!fbResp.ok) throw new Error('NETWORK');
+              const fbJson = await fbResp.json();
+              apiResultsCache = (fbJson.results || []).slice(0, 6).map(t => ({
+                title: t.name,
+                type: 'TV Shows',
+                posterUrl: t.poster_path ? `https://image.tmdb.org/t/p/w500${t.poster_path}` : '',
+                progTot: 0,
+                progUnit: 'ep',
+                platform: '',
+                tags: [],
+                notes: (t.overview || '').slice(0, 220),
+                year: (t.first_air_date || '').slice(0, 4)
+              }));
+            } else {
+              setApiStatus(
+                tvErr.message === 'RATE_LIMIT'
+                  ? 'TVmaze rate limit hit. Wait a few seconds and retry.'
+                  : `TVmaze blocked/failed (CORS or network). Add a free TMDB key for automatic TV fallback — <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Open Settings</button>`,
+                'warn'
+              );
+              return;
+            }
+          }
+          if (usedFallback && apiResultsCache.length) {
+            setApiStatus(`TVmaze unavailable — showing ${apiResultsCache.length} results from TMDB fallback:`, 'ok');
+          }
+        } else if (mode === 'Anime & Manga' || mode === 'Manga') {
+          const endpoint = mode === 'Manga' ? 'manga' : 'anime';
+          const resp = await fetch(`https://api.jikan.moe/v4/${endpoint}?q=${encodeURIComponent(q)}&limit=6`);
+          if (resp.status === 429) {
+            setApiStatus('Jikan rate limit reached. Wait a moment and search again.', 'warn');
+            return;
+          }
+          if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+          const json = await resp.json();
+          apiResultsCache = (json.data || []).map(item => ({
+            title: item.title_english || item.title,
+            type: 'Anime & Manga',
+            posterUrl: item.images?.jpg?.image_url || '',
+            progTot: endpoint === 'manga' ? (item.chapters || item.volumes || 0) : (item.episodes || 0),
+            progUnit: endpoint === 'manga' ? 'ch' : 'ep',
+            platform: '',
+            tags: (item.genres || []).map(g => g.name),
+            notes: (item.synopsis || '').slice(0, 220),
+            year: item.year || ''
+          }));
+        } else if (mode === 'Movies') {
+          if (!tmdbKey) {
+            setApiStatus(`Missing TMDB API key for Movies. <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Add free key in Settings</button>`, 'warn');
+            return;
+          }
+          const resp = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(q)}`);
+          if (resp.status === 401 || resp.status === 403) {
+            setApiStatus(`Invalid TMDB API key (401/403). <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Check Settings</button>`, 'error');
+            return;
+          }
+          if (resp.status === 429) {
+            setApiStatus('TMDB rate limit reached. Please pause and try again.', 'warn');
+            return;
+          }
+          if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+          const json = await resp.json();
+          apiResultsCache = (json.results || []).slice(0, 6).map(m => ({
+            title: m.title,
+            type: 'Movies',
+            posterUrl: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : '',
+            progTot: 1,
+            progUnit: 'film',
+            platform: '',
+            tags: [],
+            notes: (m.overview || '').slice(0, 220),
+            year: (m.release_date || '').slice(0, 4)
+          }));
+        } else if (mode === 'Video Games') {
+          if (!rawgKey) {
+            setApiStatus(`Missing RAWG API key for Video Games. <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Add free key in Settings</button>`, 'warn');
+            return;
+          }
+          const resp = await fetch(`https://api.rawg.io/api/games?key=${encodeURIComponent(rawgKey)}&search=${encodeURIComponent(q)}&page_size=6`);
+          if (resp.status === 401 || resp.status === 403) {
+            setApiStatus(`Invalid RAWG API key (401/403). <button type="button" onclick="goToSettingsFromModal()" class="underline font-semibold">Check Settings</button>`, 'error');
+            return;
+          }
+          if (resp.status === 429) {
+            setApiStatus('RAWG rate limit reached. Try again later.', 'warn');
+            return;
+          }
+          if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+          const json = await resp.json();
+          apiResultsCache = (json.results || []).map(g => ({
+            title: g.name,
+            type: 'Video Games',
+            posterUrl: g.background_image || '',
+            progTot: g.playtime || 20,
+            progUnit: 'hr',
+            platform: (g.platforms || []).slice(0, 2).map(p => p.platform?.name).filter(Boolean).join(', '),
+            tags: (g.genres || []).map(x => x.name),
+            notes: `Released: ${g.released || 'TBA'} · Metacritic: ${g.metacritic || 'N/A'}`,
+            year: (g.released || '').slice(0, 4)
+          }));
+        }
+
+        if (!apiResultsCache.length) {
+          setApiStatus('No results found. Try a different spelling or shorter title.', 'warn');
+          return;
+        }
+        const statusEl = document.getElementById('api-search-status');
+        if (!statusEl.textContent.includes('fallback')) {
+          setApiStatus(`Found ${apiResultsCache.length} results — click one to auto-fill empty fields:`, 'ok');
+        }
+        resEl.innerHTML = apiResultsCache.map((r, idx) => `
+          <button type="button" onclick="applyApiResult(${idx})" class="glass rounded-xl p-2 flex items-center gap-2.5 text-left hover:bg-white/15 transition">
+            ${r.posterUrl ? `<img src="${esc(r.posterUrl)}" class="w-10 h-14 rounded-lg object-cover shrink-0" />` : `<div class="w-10 h-14 rounded-lg bg-white/10 flex items-center justify-center shrink-0">✦</div>`}
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${esc(r.title)}</div>
+              <div class="text-[10px] text-sec">${esc(r.year || r.type)}${r.progTot ? ` · ${r.progTot} ${r.progUnit}` : ''}</div>
+            </div>
+          </button>
+        `).join('');
+        resEl.classList.remove('hidden');
+      } catch (err) {
+        setApiStatus('Network or CORS error while searching. Check your internet connection or try again.', 'error');
+      }
+    }
+
+    // Non-destructive auto-fill: fills empty fields without overwriting existing personal notes/ratings/progress
+    function applyApiResult(idx) {
+      const r = apiResultsCache[idx];
+      if (!r) return;
+      const isEditing = Boolean(document.getElementById('entry-id').value);
+      const fillIfEmpty = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el || val === undefined || val === null || val === '') return false;
+        if (!isEditing || !String(el.value || '').trim()) {
+          el.value = val;
+          return true;
+        }
+        return false;
+      };
+
+      fillIfEmpty('f-title', r.title);
+      if (!isEditing) document.getElementById('f-type').value = r.type;
+      fillIfEmpty('f-poster', r.posterUrl || '');
+      if (r.progTot > 0) {
+        const totEl = document.getElementById('f-prog-tot');
+        if (!isEditing || !parseInt(totEl.value)) totEl.value = r.progTot;
+      }
+      if (!isEditing) document.getElementById('f-prog-unit').value = r.progUnit || 'ep';
+      if (r.platform) fillIfEmpty('f-platform', r.platform);
+      if (r.tags?.length) fillIfEmpty('f-tags', r.tags.join(', '));
+      if (r.notes) fillIfEmpty('f-notes', r.notes);
+
+      updatePosterPreview();
+      showToast(isEditing ? `Auto-filled empty fields for "${r.title}" (kept your notes)` : `Auto-filled "${r.title}"`);
+    }
+
+    // ---------- QUICK STEP ----------
+    function quickStep(id) {
+      const item = items.find(i => i.id === id);
+      if (!item || !item.progTot) return;
+      item.progCur = Math.min(item.progTot, item.progCur + 1);
+      item.updatedAt = Date.now();
+      if (item.progCur >= item.progTot) {
+        item.status = 'Done';
+        item.finishDate = new Date().toISOString().split('T')[0];
+        showToast(`Completed "${item.title}"! 🎉`);
+      } else {
+        item.status = 'In Progress';
+        showToast(`+1 ${item.progUnit || ''} on "${item.title}"`);
+      }
+      saveItems();
+      renderTabs();
+      renderView();
+    }
+
+    // ---------- DETAIL & ADD/EDIT MODALS ----------
+    function openDetailModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      const pct = item.progTot > 0 ? Math.min(100, Math.round((item.progCur / item.progTot) * 100)) : 0;
+      document.getElementById('detail-content').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12">
+          <div class="sm:col-span-5 relative min-h-[260px]">
+            ${buildPosterArtwork(item)}
+            <button onclick="closeDetailModal()" class="sm:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-black/55 text-white flex items-center justify-center">✕</button>
+          </div>
+          <div class="sm:col-span-7 p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${statusPillStyle(item.status)}">${item.status}</span>
+                  <span class="chip px-2.5 py-0.5 rounded-full text-[10px]">${item.type}</span>
+                </div>
+                <h2 class="text-2xl font-extrabold leading-tight">${esc(item.title)}</h2>
+              </div>
+              <button onclick="closeDetailModal()" class="hidden sm:flex w-8 h-8 rounded-full chip items-center justify-center text-xs shrink-0">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="glass rounded-xl p-2.5"><span class="text-mut block text-[10px]">Rating</span><span class="font-bold">${item.rating > 0 ? `★ ${item.rating} / 10` : 'Unrated'}</span></div>
+              <div class="glass rounded-xl p-2.5"><span class="text-mut block text-[10px]">Platform</span><span class="font-semibold">${esc(item.platform || '—')}</span></div>
+              <div class="glass rounded-xl p-2.5"><span class="text-mut block text-[10px]">Recommended By</span><span class="font-semibold">${esc(item.recommender || '—')}</span></div>
+              <div class="glass rounded-xl p-2.5"><span class="text-mut block text-[10px]">Rewatches</span><span class="font-bold">${item.rewatch || 0}×</span></div>
+            </div>
+            ${item.progTot > 0 ? `
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-semibold">${item.progCur} / ${item.progTot} ${esc(item.progUnit || '')} (${pct}%)</span>
+                  ${item.progCur < item.progTot ? `<button onclick="quickStep('${item.id}'); openDetailModal('${item.id}');" class="btn-accent px-2.5 py-1 rounded-lg text-[10px]">+1 ${esc(item.progUnit || '')}</button>` : ''}
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div></div>
+              </div>
+            ` : ''}
+            ${(item.tags || []).length ? `<div class="flex flex-wrap gap-1.5">${item.tags.map(t => `<span class="chip px-2.5 py-0.5 rounded-lg text-[11px]">${esc(t)}</span>`).join('')}</div>` : ''}
+            <div class="glass rounded-2xl p-3.5 text-xs text-sec leading-relaxed">
+              <span class="text-[10px] uppercase tracking-wider text-mut font-semibold block mb-1">Mini Review / Favorite Quotes</span>
+              ${esc(item.notes || 'No notes yet.')}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-div mt-auto">
+              <button onclick="deleteEntry('${item.id}')" class="text-xs text-rose-400 hover:underline">🗑 Delete</button>
+              <button onclick="closeDetailModal(); openEditModal('${item.id}')" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold">Edit Entry</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+
+    function renderModalMoodChips() {
+      document.getElementById('modal-mood-chips').innerHTML = PRESET_MOODS.map(m => `
+        <button type="button" onclick="appendTag('${m}')" class="chip px-2 py-0.5 rounded-lg text-[10px]">+ ${m}</button>
+      `).join('');
+    }
+    function appendTag(tag) {
+      const el = document.getElementById('f-tags');
+      const arr = el.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!arr.includes(tag)) { arr.push(tag); el.value = arr.join(', '); }
+    }
+    function syncDefaultUnit() {
+      const t = document.getElementById('f-type').value;
+      const u = document.getElementById('f-prog-unit');
+      u.value = t === 'Movies' ? 'film' : t === 'Video Games' ? 'hr' : 'ep';
+    }
+    function updatePosterPreview() {
+      const dummy = {
+        title: document.getElementById('f-title').value || 'Preview',
+        type: document.getElementById('f-type').value,
+        posterUrl: document.getElementById('f-poster').value.trim(),
+        emoji: document.getElementById('f-emoji').value.trim() || '✦',
+        gradient: document.getElementById('f-gradient').value
+      };
+      document.getElementById('modal-poster-preview').innerHTML = `<div class="poster-card-inner">${buildPosterArtwork(dummy, true)}</div>`;
+    }
+
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = 'Add Media Entry';
+      document.getElementById('entry-form').reset();
+      document.getElementById('entry-id').value = '';
+      document.getElementById('api-search-results').classList.add('hidden');
+      document.getElementById('api-search-status').classList.add('hidden');
+      if (['Movies', 'TV Shows', 'Video Games', 'Anime & Manga'].includes(currentTab)) {
+        document.getElementById('f-type').value = currentTab;
+        document.getElementById('api-search-type').value = currentTab;
+      }
+      syncDefaultUnit();
+      updatePosterPreview();
+      document.getElementById('entry-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const i = items.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('modal-title').textContent = 'Edit Media Entry';
+      document.getElementById('entry-id').value = i.id;
+      document.getElementById('f-title').value = i.title || '';
+      document.getElementById('f-poster').value = i.posterUrl || '';
+      document.getElementById('f-emoji').value = i.emoji || '';
+      document.getElementById('f-gradient').value = i.gradient || 'linear-gradient(155deg,#4f46e5,#7c3aed,#0f172a)';
+      document.getElementById('f-type').value = i.type || 'Movies';
+      document.getElementById('f-status').value = i.status || 'Planned';
+      document.getElementById('f-priority').checked = Boolean(i.priority);
+      document.getElementById('f-rating').value = i.rating || '';
+      document.getElementById('f-prog-cur').value = i.progCur ?? 0;
+      document.getElementById('f-prog-tot').value = i.progTot ?? 0;
+      document.getElementById('f-prog-unit').value = i.progUnit || 'ep';
+      document.getElementById('f-platform').value = i.platform || '';
+      document.getElementById('f-recommender').value = i.recommender || '';
+      document.getElementById('f-rewatch').value = i.rewatch || 0;
+      document.getElementById('f-start').value = i.startDate || '';
+      document.getElementById('f-finish').value = i.finishDate || '';
+      document.getElementById('f-upcoming').value = i.upcomingDate || '';
+      document.getElementById('f-tags').value = (i.tags || []).join(', ');
+      document.getElementById('f-notes').value = i.notes || '';
+      document.getElementById('api-search-results').classList.add('hidden');
+      document.getElementById('api-search-status').classList.add('hidden');
+      updatePosterPreview();
+      document.getElementById('entry-modal').classList.remove('hidden');
+    }
+    function closeEntryModal() { document.getElementById('entry-modal').classList.add('hidden'); }
+
+    function saveEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById('entry-id').value;
+      const payload = {
+        id: id || ('id_' + Date.now()),
+        title: document.getElementById('f-title').value.trim(),
+        posterUrl: document.getElementById('f-poster').value.trim(),
+        emoji: document.getElementById('f-emoji').value.trim() || '✦',
+        gradient: document.getElementById('f-gradient').value,
+        type: document.getElementById('f-type').value,
+        status: document.getElementById('f-status').value,
+        priority: document.getElementById('f-priority').checked,
+        rating: parseFloat(document.getElementById('f-rating').value) || 0,
+        progCur: parseInt(document.getElementById('f-prog-cur').value) || 0,
+        progTot: parseInt(document.getElementById('f-prog-tot').value) || 0,
+        progUnit: document.getElementById('f-prog-unit').value,
+        platform: document.getElementById('f-platform').value.trim(),
+        recommender: document.getElementById('f-recommender').value.trim(),
+        rewatch: parseInt(document.getElementById('f-rewatch').value) || 0,
+        startDate: document.getElementById('f-start').value,
+        finishDate: document.getElementById('f-finish').value,
+        upcomingDate: document.getElementById('f-upcoming').value,
+        tags: document.getElementById('f-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+        notes: document.getElementById('f-notes').value.trim(),
+        updatedAt: Date.now()
+      };
+      if (id) {
+        const idx = items.findIndex(x => x.id === id);
+        if (idx !== -1) items[idx] = payload;
+        showToast(`Updated "${payload.title}"`);
+      } else {
+        items.unshift(payload);
+        showToast(`Added "${payload.title}"`);
+      }
+      saveItems();
+      populateFilterSelects();
+      renderTabs();
+      renderView();
+      closeEntryModal();
+    }
+
+    function deleteEntry(id) {
+      const target = items.find(x => x.id === id);
+      items = items.filter(x => x.id !== id);
+      saveItems();
+      closeDetailModal();
+      renderTabs();
+      renderView();
+      if (target) showToast(`Deleted "${target.title}"`);
+    }
+
+    // ---------- BACKUP / RESET ----------
+    function exportData() {
+      // Strictly export library data & display preferences — never API keys (tmdbKey / rawgKey)
+      const safePayload = {
+        exportedAt: new Date().toISOString(),
+        goals,
+        userName,
+        clockFormat,
+        items
+      };
+      const blob = new Blob([JSON.stringify(safePayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aether-media-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported JSON backup (API keys excluded)');
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) items = parsed;
+          else if (parsed.items) { items = parsed.items; if (parsed.goals) goals = parsed.goals; }
+          else throw new Error('Invalid');
+          saveItems(); saveGoalsStorage(); populateFilterSelects(); renderTabs(); renderView();
+          showToast('Backup imported successfully!');
+        } catch (err) { showToast('Invalid JSON backup file'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+    function restoreSamples() {
+      items = [...SAMPLE_DATA]; goals = { ...DEFAULT_GOALS };
+      saveItems(); saveGoalsStorage(); populateFilterSelects(); renderTabs(); renderView();
+      showToast('Sample library restored');
+    }
+    function clearLibrary() {
+      items = []; saveItems(); populateFilterSelects(); renderTabs(); renderView();
+      showToast('Library cleared');
+    }
+
+    // ---------- UTILS ----------
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'glass-strong toast-enter px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
